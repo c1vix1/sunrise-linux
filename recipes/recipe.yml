@@ -21,10 +21,12 @@ modules:
     repos:
       copr:
         - atim/starship
+        - polyfrost/OneClient
     install:
       packages:
         - micro
         - starship
+        - oneclient-bin
     remove:
       packages:
         # example: removing firefox (in favor of the flatpak)
@@ -49,18 +51,6 @@ modules:
     files:
       - source: system
         destination: /
-  - type: script
-    snippets:
-      - |
-        set -euo pipefail
-        RPM_URL=$(curl -s https://github.com \
-          | grep -oE '"browser_download_url":\s*"[^"]+\.rpm"' \
-
-          | cut -d'"' -f4 | head -n 1)
-        curl -fLo /tmp/oneclient.rpm "$RPM_URL"
-        dnf5 install -y /tmp/oneclient.rpm
-        rm -f /tmp/oneclient.rpm
-
   - type: script
     snippets:
       - chmod +x /etc/skel/Desktop/Welcome-Guide.desktop

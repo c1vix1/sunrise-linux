@@ -30,7 +30,7 @@ jobs:
       - name: Generate ISO
         run: |
           sudo bluebuild generate-iso \
-            --iso-name custom-os.iso \
+            --iso-name sunrise-mercury-moonlight \
             recipe recipes/recipe.yml
 
       - name: Upload ISO as Artifact
